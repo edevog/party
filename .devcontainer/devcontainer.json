@@ -1,0 +1,8 @@
+{
+  "name": "Party website preview",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Website preview", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": "python3 -m http.server 8000"
+}
