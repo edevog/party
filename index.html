@@ -26,7 +26,7 @@ header{padding:20px 0 0}nav{display:flex;gap:32px}nav a{padding:10px 0;font:400 
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 72px;padding:40px 0 64px;align-items:start}
 .page .fig{margin-top:28px}.page .fig img{height:clamp(280px,100svh - 360px,460px)}
 #rsvp .page{grid-template-columns:auto minmax(0,1fr);padding:clamp(14px,3svh,32px) 0 clamp(12px,2.4svh,28px);gap:32px clamp(48px,7vw,104px)}#rsvp .page .fig{display:block;margin-top:20px}#rsvp .page .fig img{height:auto;width:min(34vw,(100svh - 290px)*.676,420px);min-width:170px}#rsvp .cap{margin-top:10px}
-#party .page{grid-template-columns:auto minmax(0,1fr);gap:32px clamp(48px,7vw,104px)}#party .fig{position:relative;width:min(36vw,(100svh - 290px)*.787,440px);min-width:270px}#party .page .fig img{width:100%;height:auto}#party .fig .cap{position:absolute;left:78%;bottom:0;width:92px}
+#party .page{grid-template-columns:auto minmax(0,1fr);gap:32px clamp(48px,7vw,104px)}#party .fig{position:relative;width:min(34vw,(100svh - 268px)*.787,331px);min-width:210px}#party .page .fig img{width:100%;height:auto}#party .fig .cap{position:absolute;left:78%;bottom:0;width:92px}
 dl{margin:0;display:grid;gap:24px;padding-top:6px}dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px}dt{font-weight:700}dd{margin:0}
 form{display:grid;gap:22px}label,legend{font-weight:700;display:block;padding:0}
 input:not([type=radio]),textarea{width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font:18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;display:block}
@@ -45,7 +45,9 @@ h1{font-size:clamp(56px,16.6vw,104px)}h2,h3{font-size:48px}
 dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 .pick{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}#photos .page{gap:24px}#photos .say{grid-column:auto}#photos .say p+p{margin-top:14px}
 main:has(:is(#rsvp,#photos):not([hidden]))+footer{display:none}}
-@media(min-width:761px){header{padding-top:clamp(8px,2svh,20px)}#rsvp .page .fig{margin-top:14px}#rsvp form{gap:clamp(10px,2.2svh,22px)}#rsvp :is(input:not([type=radio]),.pick label,.btn){min-height:clamp(40px,6svh,50px);padding-block:6px}#rsvp textarea{min-height:0;height:clamp(52px,9svh,80px);padding-block:6px}main:has(:is(#rsvp,#photos):not([hidden]))+footer{padding:12px 0 clamp(12px,2.4svh,32px)}
+@media(min-width:761px){header{padding-top:clamp(8px,2svh,20px)}#rsvp .page .fig{margin-top:14px}#rsvp form{gap:clamp(10px,2.2svh,22px)}#rsvp :is(input:not([type=radio]),.pick label,.btn){min-height:clamp(40px,6svh,50px);padding-block:6px}#rsvp textarea{min-height:0;height:clamp(52px,9svh,80px);padding-block:6px}main:not(:has(#home:not([hidden])))+footer{padding:12px 0 clamp(12px,2.4svh,32px)}
+/* The details stretch to the flower's height, so the two start and end together */
+#party .page{padding:clamp(14px,3svh,40px) 0 clamp(16px,3.4svh,40px);row-gap:clamp(14px,2.6svh,28px);align-items:stretch}#party .page>div{display:contents}#party h2{grid-column:1/-1}#party .page .fig{margin:0;align-self:start}#party dl{padding:0;gap:clamp(8px,1.8svh,20px);align-content:space-between}
 /* --p is the photo's width: two thirds of the page, or less so the page fits the window */
 #photos .page{--p:min((100% - 48px)*2/3,max(420px,(100svh - 316px)*1.5));grid-template-columns:var(--p) calc(var(--p)/2);gap:12px 48px;padding:clamp(14px,3svh,24px) 0 clamp(8px,2svh,28px)}#photos .us{margin:14px 0 6px}#photos .page>.fig{display:block;justify-self:center}#photos .page>.fig img{height:clamp(240px,min(100svh - 340px,40vw - 44px),440px)}#photos .page>.fig .cap{margin-top:10px}}
 </style></head><body>
