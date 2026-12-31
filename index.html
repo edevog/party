@@ -25,7 +25,7 @@ header{padding:20px 0 0}nav{display:flex;gap:32px}nav a{padding:10px 0;font:400 
 @media(max-width:1100px){.hero .fig{display:block}.hero .fig .cap{position:static;width:auto;margin-top:12px;text-align:right}}
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 72px;padding:40px 0 64px;align-items:start}
 .page .fig{margin-top:28px}.page .fig img{height:clamp(280px,100svh - 360px,460px)}
-#party .page{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px}#party .page .fig img{height:clamp(320px,100svh - 270px,560px)}
+#party .page{grid-template-columns:auto minmax(0,1fr);gap:32px clamp(48px,7vw,104px)}#party .fig{position:relative;width:min(36vw,(100svh - 290px)*.787,440px);min-width:270px}#party .page .fig img{width:100%;height:auto}#party .fig .cap{position:absolute;right:0;bottom:0;width:92px}
 dl{margin:0;display:grid;gap:24px;padding-top:6px}dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px}dt{font-weight:700}dd{margin:0}
 form{display:grid;gap:22px}label,legend{font-weight:700;display:block;padding:0}
 input:not([type=radio]),textarea{width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font:18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;display:block}
@@ -40,7 +40,7 @@ footer{padding:0 0 32px}
 h1{font-size:clamp(56px,16.6vw,104px)}h2,h3{font-size:48px}
 .hero,.page,#photos .page{grid-template-columns:minmax(0,1fr)}
 .hero{gap:36px;padding:28px 0 40px}.hero .btn{width:100%}.hero .fig{margin:0}.hero .fig img{max-height:none}
-.page{gap:28px;padding:28px 0 56px}#rsvp .fig,#photos .page>.fig{display:none}#party .page{grid-template-columns:minmax(0,1fr);gap:28px}#party .page>div{display:contents}#party .page .fig{order:1;margin:12px 0 0;display:block}#party .page .fig img{width:100%;height:auto}#party .cap{margin-top:12px;text-align:right}
+.page{gap:28px;padding:28px 0 56px}#rsvp .fig,#photos .page>.fig{display:none}#party .page{grid-template-columns:minmax(0,1fr);gap:28px}#party .page>div{display:contents}#party .page .fig{order:1;margin:12px 0 0;width:auto}
 dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 .pick{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}#photos .page{gap:24px}#photos .say{grid-column:auto}#photos .say p+p{margin-top:14px}
 main:has(:is(#rsvp,#photos):not([hidden]))+footer{display:none}}
