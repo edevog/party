@@ -49,11 +49,9 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 /* --p is the photo's width. The flower runs from the top of the page to the bottom of the photo. */
 #photos .page{--p:min((100% - var(--g) - 62px)/1.3465,max(400px,(100svh - 262px)*1.5));grid-template-columns:var(--p) calc(var(--p)*.3465 + 62px);row-gap:0}#photos .top{display:contents}#photos h2{grid-area:1/1}#photos .us{margin:14px 0 0;grid-area:2/1}#photos .src{grid-area:3/1;margin-top:10px}#photos .say{grid-area:4/1;margin-top:12px}#photos .page>.fig{grid-area:1/2/5/3;margin-top:-52px}}
 @media(min-width:761px){
-/* Party and RSVP: words on the left, flower on the right, starting beside the menu */
+/* Party: words on the left, flower on the right, starting beside the menu */
 #party .page{--f:min(42%,(100svh - 146px)*.787);grid-template-columns:minmax(0,1fr) var(--f);grid-template-rows:auto 1fr;row-gap:0}
 #party h2{grid-area:1/1}#party .page .fig{grid-area:1/2/3/3;margin-top:-44px}#party dl{--f0:min(460px,(100svh - 146px)*.787);grid-area:2/1;margin-top:clamp(16px,4svh,34px);height:calc(var(--f0)/.787 - 118px)}
-#rsvp .page{--f:min(38%,(100svh - 152px)*.676);grid-template-columns:minmax(0,1fr) var(--f);grid-template-rows:auto 1fr;row-gap:0}#rsvp .page>div:first-child{display:contents}
-#rsvp h2{grid-area:1/1}#rsvp .page .fig{grid-area:1/2/3/3;margin-top:-44px}#rsvp .page>div:last-child{grid-area:2/1;margin-top:18px}
 }
 @media(min-width:761px) and (max-width:1020px){#party .page{--f:36%;column-gap:32px}#party dl{font-size:17px;height:auto}#party dl>div{grid-template-columns:6.6em minmax(0,1fr);padding-bottom:18px}}
 </style></head><body>
