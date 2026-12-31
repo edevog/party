@@ -24,7 +24,7 @@ header{padding:20px 0 0}nav{display:flex;gap:32px}nav a{padding:10px 0;font:400 
 .hero h1{margin:12px 0 28px}.hero .date{margin-bottom:32px}.hero .fig{margin-top:-52px}.hero .fig img{width:100%;height:auto;max-height:max(480px,100svh - 96px);object-position:center bottom}
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 72px;padding:40px 0 64px;align-items:start}
 .page .fig{margin-top:28px}.page .fig img{height:clamp(280px,100svh - 360px,460px)}
-dl{margin:0;display:grid;gap:24px;padding-top:6px}dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px}dt{font-weight:700}dd{margin:0}
+dl{margin:0;display:grid;gap:24px;padding-top:6px}dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px}dt{font-weight:700}dd{margin:0;text-wrap:balance}
 form{display:grid;gap:22px}label,legend{font-weight:700;display:block;padding:0}
 input:not([type=radio]),textarea{width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font:18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;display:block}
 fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
@@ -44,9 +44,10 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 .page{--g:clamp(48px,7vw,104px);--w:clamp(170px,min(34vw,(100svh - 290px)*.676),360px);grid-template-columns:var(--w) minmax(0,1fr);gap:14px var(--g);padding:clamp(14px,3svh,32px) 0 24px}.page .fig{margin:0}.page .fig img{width:100%;height:auto}
 .hero>div{padding-bottom:64px}
 #rsvp .fig{margin-top:14px}
-#party .page>div{display:contents}#party h2{grid-column:1/-1}#party dl{padding:0;gap:8px;align-content:space-between;min-height:calc(var(--w)/.787)}
-/* --p is the photo's width. The flower's column is sized so photo and flower are the same height. */
-#photos .page{--p:min((100% - var(--g))/1.3465,max(400px,(100svh - 298px)*1.5));grid-template-columns:var(--p) calc(var(--p)*.3465);row-gap:0}#photos .top{display:contents}#photos h2{grid-column:1/-1}#photos .us{margin:14px 0 0;grid-area:2/1}#photos .src{grid-area:3/1;margin-top:10px}#photos .say{grid-area:4/1;margin-top:12px}#photos .page>.fig{grid-area:2/2/5/3;margin-top:14px}}
+/* The details run from the title down to the bottom of the flower, which ends level with the RSVP flower */
+#party .page{row-gap:0}#party .page>div{display:contents}#party .page .fig{grid-area:2/1;margin-top:calc(14px + var(--w)*.209)}#party dl{grid-area:1/2/3/3;height:calc(67px + var(--w)/.676);padding:0;gap:4px;align-content:space-between;font-size:clamp(18px,2.9svh,23px);line-height:1.45}#party dl div{grid-template-columns:7.6em minmax(0,1fr)}
+/* --p is the photo's width. The flower runs from the top of the page to the bottom of the photo. */
+#photos .page{--p:min((100% - var(--g) - 62px)/1.3465,max(400px,(100svh - 262px)*1.5));grid-template-columns:var(--p) calc(var(--p)*.3465 + 62px);row-gap:0}#photos .top{display:contents}#photos h2{grid-area:1/1}#photos .us{margin:14px 0 0;grid-area:2/1}#photos .src{grid-area:3/1;margin-top:10px}#photos .say{grid-area:4/1;margin-top:12px}#photos .page>.fig{grid-area:1/2/5/3;margin-top:-52px}}
 </style></head><body>
 <div class="in">
 <header><nav aria-label="Main"><a href="#home">Home</a><a href="#party">Party</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
@@ -71,7 +72,7 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 <p id="err" role="alert" hidden>Sorry, that didn't go through. Please check your connection and try again.</p>
 <button class="btn" id="send">Send RSVP</button></form>
 <div id="done" tabindex="-1" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn" id="again" type="button">Send another reply</button></div></div></section></div>
-<div class="view" id="photos"><section class="page"><div class="top"><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap src">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p><p>The upload button will appear here after the party.</p></div></section></div>
+<div class="view" id="photos"><section class="page"><div class="top"><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap src">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p></div></section></div>
 </main>
 </div>
 <script>{
