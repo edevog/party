@@ -31,27 +31,32 @@ nav{display:flex;gap:26px}nav a{padding:12px 0;font-weight:700;text-decoration:n
 #party{padding:88px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px;scroll-margin-top:0}
 dl{margin:0}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;border-top:1px solid var(--rule);padding:16px 0}dt{font-weight:700}dd{margin:0}
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px 64px;padding:56px 0 88px;align-items:start}
-.page>div>p:not(.hand){margin:18px 0 0}.page>div>img{width:100%;max-width:360px;height:auto;margin-top:36px}
+.page>div>p:not(.hand){margin:18px 0 0}
 form{display:grid;gap:22px}label,legend{font-weight:700;display:block;padding:0}
 input:not([type=radio]),select,textarea{width:100%;margin-top:7px;min-height:50px;padding:10px 14px;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0}
 fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .pick label{flex:1 1 200px;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 16px;border:1px solid var(--ink);cursor:pointer}.pick label:has(:checked){background:var(--gold)}
 input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--ink)}form .btn{justify-self:start}
 #done{padding:30px 0}#done p{margin:12px 0}
+.fig{margin:0;display:flex;align-items:flex-end;gap:14px}.fig img{flex:0 1 auto;min-width:0}.cap{flex:1 1 84px;min-width:84px;font-size:14px;line-height:1.4}
+.hero .fig{position:relative;display:block}.hero .cap{position:absolute;right:0;bottom:0;width:92px}
+.doors .fig{margin-bottom:18px}.doors .fig img{width:auto;margin:0}
+.page .fig{margin-top:36px}.page .fig img{width:auto;max-width:min(360px,100% - 98px);height:auto}.page>.fig{margin:0;justify-content:center}.page>.fig img{max-height:640px;max-width:calc(100% - 98px)}.page>.fig .cap{flex:0 0 100px}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px}footer p{margin:0}
-@media(max-width:760px){.hero,.page,#party{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:minmax(0,1fr)}.doors a{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,10fr);gap:18px;align-items:end}.doors img{height:210px;margin:0}.page>div>img{display:none}#party{padding:64px 0}}
+@media(max-width:1100px){.hero .cap{position:static;width:auto;margin-top:12px;text-align:right}}
+@media(max-width:760px){.hero,.page,#party{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:minmax(0,1fr)}.doors a{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,10fr);gap:18px;align-items:end}.doors img{height:210px;margin:0}.doors .fig{display:contents}.doors .fig img{grid-row:1/3;width:100%}.doors .cap{grid-area:1/2;align-self:end}.doors a>span{grid-column:2}.doors a{row-gap:8px}.page>div>.fig{display:none}#party{padding:64px 0}}
 @media(max-width:440px){dl div{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="in">
 <header><a href="#home">Beth De Vogelaere &amp; William Gilpin</a><nav aria-label="Main"><a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
 <main>
 <div class="view" id="home">
-<section class="hero"><div><p class="hand">We got married!</p><h1>Happily Ever After Party</h1><p>Come celebrate with us!<br><strong>Saturday, May 29, 2027</strong></p><a class="btn" href="#rsvp">RSVP</a></div><img src="art/poppy.webp" width="1100" height="1515" alt="Vintage watercolor of golden poppies"></section>
+<section class="hero"><div><p class="hand">We got married!</p><h1>Happily Ever After Party</h1><p>Come celebrate with us!<br><strong>Saturday, May 29, 2027</strong></p><a class="btn" href="#rsvp">RSVP</a></div><figure class="fig"><img src="art/poppy.webp" width="1100" height="1515" alt="Vintage watercolor of golden poppies"><figcaption class="cap">Golden poppy<br><em>Eschscholzia californica</em></figcaption></figure></section>
 <nav class="doors" aria-label="Pages">
-<a href="#party"><img src="art/columbine.webp" alt="" loading="lazy"><span><h3>The party</h3><p>What, Where, When</p></span></a>
-<a href="#rsvp"><img src="art/lupine.webp" alt="" loading="lazy"><span><h3>RSVP</h3><p>Let us know if you can come, kids welcome</p></span></a>
-<a href="#photos"><img src="art/clarkia.webp" alt="" loading="lazy"><span><h3>Photos</h3><p>Share photos after the party</p></span></a></nav>
+<a href="#party"><figure class="fig"><img src="art/columbine.webp" alt="" loading="lazy"><figcaption class="cap">Red columbine<br><em>Aquilegia formosa</em></figcaption></figure><span><h3>The party</h3><p>What, Where, When</p></span></a>
+<a href="#rsvp"><figure class="fig"><img src="art/lupine.webp" alt="" loading="lazy"><figcaption class="cap">Silvery lupine<br><em>Lupinus argenteus</em></figcaption></figure><span><h3>RSVP</h3><p>Let us know if you can come, kids welcome</p></span></a>
+<a href="#photos"><figure class="fig"><img src="art/clarkia.webp" alt="" loading="lazy"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em></figcaption></figure><span><h3>Photos</h3><p>Share photos after the party</p></span></a></nav>
 <section id="party"><h2>The party</h2><dl>
 <div><dt>When</dt><dd>Saturday, May 29, 2027<br>4 PM</dd></div>
 <div><dt>Where</dt><dd>Cynthia and Charles's house</dd></div>
@@ -60,7 +65,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px}foote
 <div><dt>Gifts</dt><dd>No gifts, please!</dd></div>
 <div><dt>RSVP</dt><dd>By April 29, 2027. <a href="#rsvp">Reply here</a></dd></div></dl></section>
 </div>
-<div class="view" id="rsvp"><section class="page"><div><p class="hand">Will you be there?</p><h2>RSVP</h2><img src="art/lupine.webp" alt="Vintage watercolor of lupine"></div>
+<div class="view" id="rsvp"><section class="page"><div><p class="hand">Will you be there?</p><h2>RSVP</h2><figure class="fig"><img src="art/lupine.webp" alt="Vintage watercolor of lupine"><figcaption class="cap">Silvery lupine<br><em>Lupinus argenteus</em></figcaption></figure></div>
 <div><form id="f">
 <label for="who">Your name<input id="who" name="who" autocomplete="name" required></label>
 <label for="mail">Email<input id="mail" name="mail" type="email" autocomplete="email" required></label>
@@ -70,7 +75,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px}foote
 <p id="err" role="alert" hidden>Sorry, that didn't go through. Please check your connection and try again.</p>
 <button class="btn" id="send">Send RSVP</button></form>
 <div id="done" tabindex="-1" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn" id="again" type="button">Send another reply</button></div></div></section></div>
-<div class="view" id="photos"><section class="page"><div><p class="hand">After the party</p><h2>Photos</h2><p>Come back here after May 29 to send us the pictures you took. They'll go privately to us and won't be posted on this site.</p><p>The upload button will appear here after the party.</p></div><img src="art/clarkia.webp" width="700" height="1347" style="width:auto;height:auto;max-height:640px;margin:auto" alt="Vintage watercolor of farewell-to-spring"></section></div>
+<div class="view" id="photos"><section class="page"><div><p class="hand">After the party</p><h2>Photos</h2><p>Come back here after May 29 to send us the pictures you took. They'll go privately to us and won't be posted on this site.</p><p>The upload button will appear here after the party.</p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em></figcaption></figure></section></div>
 </main>
 <footer><p>Flower paintings by Mary Vaux Walcott, Smithsonian American Art Museum</p></footer></div>
 <script>{
