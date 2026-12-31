@@ -7,58 +7,47 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Poppins:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1f2b52;--gold:#ffd66b;--rule:#1f2b52}
+/* Four text sizes: title, heading, body, small. Space separates things, not lines. */
+:root{color-scheme:light;--ink:#1f2b52;--gold:#ffd66b;--in:max(5vw,24px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
-.in{max-width:1180px;margin:auto;padding:0 max(4vw,18px)}
-h1,h2,h3{font-family:"Londrina Solid",Impact,sans-serif;margin:0;line-height:.92}
-h1{font-weight:900;font-size:clamp(60px,min(8vw,15svh),112px);text-wrap:balance;text-transform:uppercase}
-h2{font-weight:900;font-size:72px;text-transform:uppercase}
-h3{font-weight:400;font-size:46px}
-.hand{font:400 30px/1.15 Poppins,sans-serif;margin:0}
-a{color:inherit}img{max-width:100%;display:block}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;border-bottom:1px solid var(--rule);padding:8px 0}
-header>a{font:400 25px/1.2 Poppins,sans-serif;text-decoration:none;padding:9px 0}
-nav{display:flex;gap:26px}nav a{padding:12px 0;font:400 30px/1 "Londrina Solid",Impact,sans-serif;text-decoration:none}nav a:hover,nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:#f08a00}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding:0 var(--in)}
+h1,h2,h3{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;margin:0;line-height:.94}
+h1{font-size:clamp(60px,7.6vw,108px);text-transform:uppercase;text-wrap:balance}h2,h3{font-size:56px}
+p{margin:0}.hand{font:400 22px/1.3 Poppins,sans-serif}
+a{color:inherit}img{max-width:100%;display:block}[hidden]{display:none!important}
+header{padding:20px 0 0}nav{display:flex;gap:32px}nav a{padding:10px 0;font:400 28px/1 "Londrina Solid",Impact,sans-serif;text-decoration:none}nav a:hover,nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:#f08a00}
 :focus-visible{outline:3px solid #f08a00;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;background:var(--ink);color:#fff;border:0;font:700 17px "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#3a4a80}
-/* Sizes follow the screen height (svh) so each page fits on one screen. */
-.fig{margin:0;display:flex;align-items:flex-end;gap:14px}.fig img{flex:0 1 auto;width:auto;object-fit:contain;object-position:left bottom}.cap{font-size:14px;line-height:1.4;margin:0}.fig .cap{flex:0 0 100px}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(8px,2.4svh,20px) 0}
-.hero h1{margin:8px 0 16px}.hero p:not(.hand){font-family:Poppins,sans-serif;font-size:20px;margin:0 0 20px}
-.hero .fig{justify-content:flex-end}.hero .fig img{height:clamp(280px,100svh - 368px,600px)}
-.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;padding:28px 0;align-items:start}
-.page .fig{margin-top:20px}.page .fig img{height:clamp(260px,100svh - 320px,520px)}
-dl{margin:0;border-bottom:1px solid var(--rule)}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;border-top:1px solid var(--rule);padding:14px 0}dt{font-weight:700}dd{margin:0}#party dl{margin-top:8px}
-form{display:grid;gap:16px}label,legend{font-weight:700;display:block;padding:0}
-input:not([type=radio]),select,textarea{width:100%;margin-top:5px;min-height:46px;padding:9px 14px;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;display:block}
-fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:5px}
-.pick label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:1px solid var(--ink);cursor:pointer}.pick label:has(:checked){background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 40px;background:var(--ink);color:#fff;border:0;font:700 18px "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#3a4a80}
+.fig{margin:0;display:flex;align-items:flex-end;gap:16px}.fig img{width:auto;object-fit:contain;object-position:left bottom}.cap,footer{font-size:14px;line-height:1.45}.fig .cap{flex:0 0 100px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px 0 72px}
+.hero h1{margin:12px 0 28px}.hero .date{margin-bottom:32px}.hero .fig{justify-content:flex-end}.hero .fig img{height:clamp(340px,100svh - 250px,600px)}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 72px;padding:40px 0 64px;align-items:start}
+.page .fig{margin-top:28px}.page .fig img{height:clamp(280px,100svh - 360px,460px)}
+dl{margin:0;display:grid;gap:24px;padding-top:6px}dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 24px}dt{font-weight:700}dd{margin:0}
+form{display:grid;gap:22px}label,legend{font-weight:700;display:block;padding:0}
+input:not([type=radio]),textarea{width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font:18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;display:block}
+fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.pick label{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;font-weight:400;border:1px solid var(--ink);cursor:pointer}.pick label:has(:checked){background:var(--gold)}
 input[type=radio]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}form .btn{justify-self:start}
-#done{padding:30px 0}#done p{margin:12px 0}
-#photos .page{grid-template-columns:minmax(0,min(66%,(100svh - 392px)*1.5)) minmax(0,1fr);gap:14px 48px}#photos .page>.fig{align-self:end;justify-content:center;margin:0}
-.us{width:100%;height:auto;margin:14px 0 6px}#photos .say p{margin:0}
-#party{border-top:1px solid var(--rule)}.hero{padding-bottom:28px}
-[hidden]{display:none!important}
-footer{border-top:1px solid var(--rule);padding:14px 0 18px;font-size:14px}footer p{margin:0}
-@media(max-width:760px){main:has(#rsvp:not([hidden]))+footer{display:none}
-body{font-size:16px}header{padding:8px 0 2px}header>a{font-size:clamp(17px,5.1vw,25px);padding:2px 0}header nav{gap:22px}header nav a{padding:9px 0;font-size:25px}.hand{font-size:22px}
-h1{font-size:clamp(50px,16.4vw,96px)}h2{font-size:46px}
-.hero{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:14px 0 10px;align-items:end}.hero>div{display:contents}.hero .hand,.hero h1{grid-column:1/-1}.hero h1{margin:4px 0 8px}.hero p:not(.hand){font-size:16px;align-self:end;margin:0 0 12px}.hero .btn{justify-self:start;align-self:start;grid-area:4/1}.hero .fig{grid-area:3/2/5/3;display:block}.hero .fig img{height:clamp(130px,100svh - 494px,300px);margin-left:auto}.hero .fig .cap{text-align:right;font-size:12px}
-
-.page{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 0}#rsvp .fig{display:none}
-#party>div{display:flex;justify-content:space-between;align-items:flex-end}#party .fig{margin:0;gap:8px}#party .fig img{height:170px}#party .cap{flex:0 0 76px;font-size:12px}
-dl div{grid-template-columns:78px minmax(0,1fr);gap:0 12px;padding:9px 0}
-form{gap:12px}.pick{gap:8px;grid-template-columns:auto auto}.pick label{padding:6px 8px;gap:6px;font-size:14px}#party dl{margin:0}
-#photos .page{grid-template-columns:minmax(0,1fr) 150px;gap:10px 14px}#photos .say{grid-area:2/1}#photos .page>.top{grid-column:1/-1}.us{margin:10px 0 4px}#photos .page>.fig{grid-area:2/2;align-self:start;gap:6px}#photos .page>.fig img{height:clamp(130px,100svh - 520px,220px)}#photos .page>.fig .cap{flex:0 0 74px;font-size:12px}#photos .say p+p{margin-top:10px}
-footer{padding:10px 0 12px;font-size:12px}}
-@media(min-width:761px){#photos .top{grid-column:1}#photos .say{grid-column:1}#photos .page>.fig{grid-area:1/2}}
+#done p{margin:12px 0 24px}
+#photos .page{grid-template-columns:minmax(0,min(66%,(100svh - 380px)*1.5)) minmax(0,1fr);gap:20px 48px}#photos .page>.fig{grid-area:1/2;align-self:end;justify-content:center;margin:0}
+.us{width:100%;height:auto;margin:20px 0 8px}#photos .say{grid-column:1}#photos .page{padding:24px 0 36px}#photos .say p+p{margin-top:4px}
+footer{padding:0 0 32px}
+@media(max-width:760px){header{padding-top:14px}nav{gap:28px}
+h1{font-size:clamp(56px,16.6vw,104px)}h2,h3{font-size:48px}
+.hero,.page,#photos .page{grid-template-columns:minmax(0,1fr)}
+.hero{gap:44px;padding:28px 0 64px}.hero .btn{width:100%}.hero .fig{justify-content:center}.hero .fig img{height:auto;width:min(60vw,320px)}.hero .fig .cap{flex:0 0 88px}
+.page{gap:28px;padding:28px 0 56px}.page .fig,#photos .page>.fig{display:none}
+dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
+.pick{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}#photos .page{gap:24px}#photos .say{grid-column:auto}#photos .say p+p{margin-top:14px}
+main:not(:has(#home:not([hidden])))+footer{display:none}}
 </style></head><body>
 <div class="in">
-<header><a href="#home">Beth De Vogelaere &amp; William Gilpin</a><nav aria-label="Main"><a href="#home">Party</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
+<header><nav aria-label="Main"><a href="#home">Party</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
 <main>
 <div class="view" id="home">
-<section class="hero"><div><p class="hand">We got married!</p><h1>Happily Ever After Party</h1><p>Come celebrate with us!<br><strong>Saturday, May 29, 2027</strong></p><a class="btn" href="#rsvp">RSVP</a></div><figure class="fig"><img src="art/poppy.webp" width="1100" height="1515" alt="Vintage watercolor of golden poppies"><figcaption class="cap">Golden poppy<br><em>Eschscholzia californica</em></figcaption></figure></section>
+<section class="hero"><div><p class="hand">Beth &amp; William got married!</p><h1>Happily Ever After Party</h1><p class="date">Come celebrate with us!<br><strong>Saturday, May 29, 2027</strong></p><a class="btn" href="#rsvp">RSVP</a></div><figure class="fig"><img src="art/poppy.webp" width="1100" height="1515" alt="Vintage watercolor of golden poppies"><figcaption class="cap">Golden poppy<br><em>Eschscholzia californica</em></figcaption></figure></section>
 <section id="party" class="page"><div><h2>The party</h2><figure class="fig"><img src="art/columbine.webp" width="800" height="1016" loading="lazy" alt="Vintage watercolor of red columbine"><figcaption class="cap">Red columbine<br><em>Aquilegia formosa</em></figcaption></figure></div><dl>
 <div><dt>When</dt><dd>Saturday, May 29, 2027, 4 PM</dd></div>
 <div><dt>Where</dt><dd>Cynthia and Charles's house</dd></div>
