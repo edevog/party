@@ -4,5 +4,5 @@
   "portsAttributes": {
     "8000": { "label": "Website preview", "onAutoForward": "openBrowser" }
   },
-  "postAttachCommand": "git pull --ff-only; python3 -m http.server 8000"
+  "postAttachCommand": "(while true; do git pull -q --ff-only; sleep 15; done) & python3 -m http.server 8000"
 }
