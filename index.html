@@ -35,7 +35,7 @@ fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1f
 input[type=radio]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}form .btn{justify-self:start}
 #done p{margin:12px 0 24px}
 #photos .page{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px}#photos .page>.fig{grid-area:1/2;align-self:end;justify-content:center;margin:0}
-.us{width:100%;height:auto;margin:20px 0 8px}#photos .say{grid-column:1}#photos .page{padding:24px 0 36px}#photos .say p+p{margin-top:4px}
+.us{width:100%;height:auto;margin:20px 0 8px}#photos .say{grid-column:1/-1}#photos .page{padding:24px 0 36px}#photos .say p+p{margin-top:4px}
 footer{padding:0 0 32px}
 @media(max-width:760px){header{padding-top:14px}nav{gap:clamp(18px,6vw,28px)}
 h1{font-size:clamp(56px,16.6vw,104px)}h2,h3{font-size:48px}
@@ -45,7 +45,9 @@ h1{font-size:clamp(56px,16.6vw,104px)}h2,h3{font-size:48px}
 dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 .pick{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}#photos .page{gap:24px}#photos .say{grid-column:auto}#photos .say p+p{margin-top:14px}
 main:has(:is(#rsvp,#photos):not([hidden]))+footer{display:none}}
-@media(min-width:761px){header{padding-top:clamp(8px,2svh,20px)}#rsvp .page .fig{margin-top:14px}#rsvp form{gap:clamp(10px,2.2svh,22px)}#rsvp :is(input:not([type=radio]),.pick label,.btn){min-height:clamp(40px,6svh,50px);padding-block:6px}#rsvp textarea{min-height:0;height:clamp(52px,9svh,80px);padding-block:6px}main:has(#rsvp:not([hidden]))+footer{padding:12px 0 clamp(12px,2.4svh,32px)}}
+@media(min-width:761px){header{padding-top:clamp(8px,2svh,20px)}#rsvp .page .fig{margin-top:14px}#rsvp form{gap:clamp(10px,2.2svh,22px)}#rsvp :is(input:not([type=radio]),.pick label,.btn){min-height:clamp(40px,6svh,50px);padding-block:6px}#rsvp textarea{min-height:0;height:clamp(52px,9svh,80px);padding-block:6px}main:has(:is(#rsvp,#photos):not([hidden]))+footer{padding:12px 0 clamp(12px,2.4svh,32px)}
+/* --p is the photo's width: two thirds of the page, or less so the page fits the window */
+#photos .page{--p:min((100% - 48px)*2/3,max(420px,(100svh - 316px)*1.5));grid-template-columns:var(--p) calc(var(--p)/2);gap:12px 48px;padding:clamp(14px,3svh,24px) 0 clamp(8px,2svh,28px)}#photos .us{margin:14px 0 6px}#photos .page>.fig{display:block;justify-self:center}#photos .page>.fig img{height:clamp(240px,min(100svh - 340px,40vw - 44px),440px)}#photos .page>.fig .cap{margin-top:10px}}
 </style></head><body>
 <div class="in">
 <header><nav aria-label="Main"><a href="#home">Home</a><a href="#party">Party</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
