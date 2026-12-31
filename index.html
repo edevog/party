@@ -32,7 +32,7 @@ fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1f
 .pick label{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;font-weight:400;border:1px solid var(--ink);cursor:pointer}.pick label:has(:checked){background:var(--gold)}
 input[type=radio]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}form .btn{justify-self:start}
 #done p{margin:12px 0 24px}
-#photos .page{grid-template-columns:minmax(0,min(66%,(100svh - 380px)*1.5)) minmax(0,1fr);gap:20px 48px}#photos .page>.fig{grid-area:1/2;align-self:end;justify-content:center;margin:0}
+#photos .page{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px}#photos .page>.fig{grid-area:1/2;align-self:end;justify-content:center;margin:0}
 .us{width:100%;height:auto;margin:20px 0 8px}#photos .say{grid-column:1}#photos .page{padding:24px 0 36px}#photos .say p+p{margin-top:4px}
 footer{padding:0 0 32px}
 @media(max-width:760px){header{padding-top:14px}nav{gap:28px}
@@ -67,7 +67,7 @@ main:not(:has(#home:not([hidden])))+footer{display:none}}
 <p id="err" role="alert" hidden>Sorry, that didn't go through. Please check your connection and try again.</p>
 <button class="btn" id="send">Send RSVP</button></form>
 <div id="done" tabindex="-1" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn" id="again" type="button">Send another reply</button></div></div></section></div>
-<div class="view" id="photos"><section class="page"><div class="top"><p class="hand">After the party</p><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p><p>The upload button will appear here after the party.</p></div></section></div>
+<div class="view" id="photos"><section class="page"><div class="top"><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p><p>The upload button will appear here after the party.</p></div></section></div>
 </main>
 <footer><p>Flower paintings by Mary Vaux Walcott, Smithsonian American Art Museum</p></footer></div>
 <script>{
