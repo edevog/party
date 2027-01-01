@@ -55,7 +55,7 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:761px) and (max-width:1020px){#party .page{--f:36%;column-gap:32px}#party dl{font-size:17px;height:auto}#party dl>div{grid-template-columns:6.6em minmax(0,1fr);padding-bottom:18px}}
 /* Shown under the email box when that email has already replied */
-#had{margin:0;color:#b3201f;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#had:empty{display:none}#had b{font-weight:700}form label:has(#mail):has(+#had:not(:empty)){margin-bottom:-10px}
+#had{margin:0;color:#b3201f;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#had:empty{display:none}#had b{font-weight:700}#how{margin:0;font-size:16px;line-height:1.45}form label:has(#mail):has(+#had:not(:empty)){margin-bottom:-10px}
 </style></head><body>
 <div class="in">
 <header><nav aria-label="Main"><a href="#home">Home</a><a href="#party">Details</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
@@ -79,6 +79,7 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 <label class="y" for="total" hidden>Number of people coming, including kids<input id="total" name="total" type="number" inputmode="numeric" min="1" max="20" required disabled></label>
 <label for="note">Anything we should know? (optional)<textarea id="note" name="note" rows="2"></textarea></label>
 <p id="err" role="alert" hidden>Sorry, that didn't go through. Please check your connection and try again.</p>
+<p id="how" hidden>Make any changes to the form and click "Update RSVP" to submit your changes.</p>
 <button class="btn" id="send">Send RSVP</button></form>
 <div id="done" tabindex="-1" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn" id="again" type="button">Send another reply</button></div></div></section></div>
 <div class="view" id="photos"><section class="page"><div class="top"><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap src">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p></div></section></div>
@@ -107,7 +108,7 @@ $('again').addEventListener('click',()=>{$('done').hidden=true;f.hidden=false;$(
 
 const ask=async q=>{if(API==='demo')return q.mail==='test@example.com'?{found:true,who:'Tim Tam',coming:true,total:3,note:'No dairy, please.'}:{found:false};const a=await fetch(API,{method:'POST',body:JSON.stringify(q)});return a.json()};
 // As soon as a whole email is typed, see whether it already replied.
-let hit='',last='',timer,mine=[];const label=()=>$('send').textContent=hit?'Update RSVP':'Send RSVP';
+let hit='',last='',timer,mine=[];const label=()=>{$('send').textContent=hit?'Update RSVP':'Send RSVP';$('how').hidden=!hit};
 // Fills in the earlier reply, but never overwrites an answer already given on this visit (except the name).
 const fill=a=>{mine=[];const put=(e,v)=>{mine.push([e,e.value,v]);e.value=v};put($('who'),a.who);
 if(!$('yes').checked&&!$('no').checked){const e=$(a.coming?'yes':'no');e.checked=true;mine.push([e])}
@@ -117,7 +118,7 @@ const unfill=()=>{mine.forEach(([e,was,v])=>{if(e.type==='radio')e.checked=false
 const clear=()=>{mine=[];hit=last='';clearTimeout(timer);$('had').textContent='';label()};
 const check=async()=>{const m=$('mail').value.trim().toLowerCase();if(!API||m===last)return;unfill();last=m;if(!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m))return;
 try{const a=await ask({do:'find',mail:m});if(!a.found||m!==last||f.hidden)return;hit=m;
-const b=document.createElement('b');b.textContent="You've already RSVP'd.";$('had').replaceChildren(b,' Your answers are filled in below. To change anything, edit them and send it again.');fill(a)}catch{last=''}};
+const b=document.createElement('b');b.textContent="You've already RSVP'd.";$('had').replaceChildren(b);fill(a)}catch{last=''}};
 $('mail').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(check,700)});$('mail').addEventListener('change',()=>{clearTimeout(timer);check()});
 // One row per visit. Nothing is recorded from previews, or from a device that opened the site with ?skip.
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
