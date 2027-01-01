@@ -94,7 +94,7 @@ addEventListener('hashchange',go);go(true);
 const f=$('f'),sync=()=>f.querySelectorAll('.y').forEach(e=>{e.hidden=!$('yes').checked;e.querySelector('input').disabled=e.hidden});f.addEventListener('change',sync);sync();
 // Replies go to the Google Form, which adds a row to the guest list sheet.
 // The script inside the guest list sheet looks up replies and records visits. Empty = both are off.
-const API='';
+const API='https://script.google.com/macros/s/AKfycbwXuzgJN3bRBtvLGj2xkAgMZhbHxEf5oJpIo5DhEMg8Y8A6pXkS07YmAXpn-6OLtZbC/exec';
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSenLXdpLsbVp6mdCiT8G2fBLhzIF7S11YSMi7aD6SWWtFCphA/formResponse';
 f.addEventListener('submit',async e=>{e.preventDefault();const yes=$('yes').checked,b=$('send');
 const d=new URLSearchParams({'entry.1059724844':$('who').value.trim(),'entry.1098023923':$('mail').value.trim(),'entry.731375010':(yes?$('yes'):$('no')).value,'entry.1626569005':yes?$('total').value:'0','entry.2061938594':$('note').value.trim()});
