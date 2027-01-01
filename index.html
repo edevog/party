@@ -54,8 +54,8 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 #party h2{grid-area:1/1}#party .page .fig{grid-area:1/2/3/3;margin-top:-44px}#party dl{--f0:min(460px,(100svh - 146px)*.787);grid-area:2/1;margin-top:clamp(16px,4svh,34px);height:calc(var(--f0)/.787 - 118px)}
 }
 @media(min-width:761px) and (max-width:1020px){#party .page{--f:36%;column-gap:32px}#party dl{font-size:17px;height:auto}#party dl>div{grid-template-columns:6.6em minmax(0,1fr);padding-bottom:18px}}
-/* Check or change an RSVP */
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}.link{background:none;border:0;padding:8px 0;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}[hidden]{display:none!important}input[readonly]{background:#f3f4f8!important}#c p,#c h3,#r h3{margin:0}#r p{margin:12px 0 24px}#r h3,#c h3{font-size:clamp(34px,5svh,44px)}
+/* Shown under the email box when that email has already replied */
+#had{margin:0;color:#b3201f;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#had:empty{display:none}#had b{font-weight:700}form label:has(#mail):has(+#had:not(:empty)){margin-bottom:-10px}
 </style></head><body>
 <div class="in">
 <header><nav aria-label="Main"><a href="#home">Home</a><a href="#party">Details</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a></nav></header>
@@ -73,18 +73,13 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 <div class="view" id="rsvp"><section class="page"><div><h2>RSVP</h2><figure class="fig"><img src="art/lupine.webp" alt="Vintage watercolor of lupine"><figcaption class="cap">Silvery lupine<br><em>Lupinus argenteus</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure></div>
 <div><form id="f">
 <label for="who">Your name<input id="who" name="who" autocomplete="name" required></label>
-<label for="mail">Email<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+<label for="mail">Email<input id="mail" name="mail" type="email" autocomplete="email" required aria-describedby="had"></label>
+<p id="had" role="status"></p>
 <fieldset><legend>Can you come?</legend><div class="pick"><label for="yes"><input type="radio" id="yes" name="go" value="Yes, let's celebrate!" required>Yes, let's celebrate!</label><label for="no"><input type="radio" id="no" name="go" value="No, can't make it.">No, can't make it</label></div></fieldset>
 <label class="y" for="total" hidden>Number of people coming, including kids<input id="total" name="total" type="number" inputmode="numeric" min="1" max="20" required disabled></label>
 <label for="note">Anything we should know? (optional)<textarea id="note" name="note" rows="2"></textarea></label>
 <p id="err" role="alert" hidden>Sorry, that didn't go through. Please check your connection and try again.</p>
-<div class="row"><button class="btn" id="send">Send RSVP</button><button type="button" class="link" id="look" hidden>Already replied? Check or change your RSVP</button><button type="button" class="link" id="stop" hidden>Cancel the change</button></div></form>
-<form id="c" hidden><h3 tabindex="-1" id="ch">Check your RSVP</h3><p>Use the name and email you replied with.</p>
-<label for="cwho">Your name<input id="cwho" name="cwho" autocomplete="name" required></label>
-<label for="cmail">Email<input id="cmail" name="cmail" type="email" autocomplete="email" required></label>
-<p id="cerr" role="alert" hidden></p>
-<div class="row"><button class="btn" id="find">Find my RSVP</button><button type="button" class="link" id="back">Back to the form</button></div></form>
-<div id="r" tabindex="-1" hidden><h3 id="rt"></h3><p id="rd"></p><div class="row"><button type="button" class="btn" id="edit">Change my RSVP</button><button type="button" class="link" id="ok">Looks right, all done</button></div></div>
+<button class="btn" id="send">Send RSVP</button></form>
 <div id="done" tabindex="-1" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn" id="again" type="button">Send another reply</button></div></div></section></div>
 <div class="view" id="photos"><section class="page"><div class="top"><h2>Photos</h2><img class="us" src="art/couple.webp" width="1800" height="1200" alt="Beth and William smiling at each other on their wedding day, by the water at sunset"><p class="cap src">Wedding photo by <a href="https://www.joyelan.com/" target="_blank" rel="noopener">Joyelan Photography</a></p></div><figure class="fig"><img src="art/clarkia.webp" width="700" height="1347" alt="Vintage watercolor of farewell-to-spring"><figcaption class="cap">Farewell-to-spring<br><em>Clarkia amoena</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure><div class="say"><p>Come back here after May 29 to send us the pictures you took.</p></div></section></div>
 </main>
@@ -104,41 +99,32 @@ f.addEventListener('submit',async e=>{e.preventDefault();const yes=$('yes').chec
 const d=new URLSearchParams({'entry.1059724844':$('who').value.trim(),'entry.1098023923':$('mail').value.trim(),'entry.731375010':(yes?$('yes'):$('no')).value,'entry.1626569005':yes?$('total').value:'0','entry.2061938594':$('note').value.trim()});
 $('err').hidden=true;b.disabled=true;b.textContent='Sending...';
 try{await fetch(FORM,{method:'POST',mode:'no-cors',body:d});
-const was=f.dataset.edit;keep({who:$('who').value.trim(),mail:$('mail').value.trim()});
+const was=hit===$('mail').value.trim().toLowerCase();remember($('who').value.trim());
 $('dt').textContent=yes?'See you there!':"We'll miss you!";$('dd').textContent=yes?"Thanks for replying. We can't wait to celebrate with you.":'Thanks for letting us know.';if(was)$('dd').textContent='Your RSVP is updated. '+$('dd').textContent;
-f.reset();endEdit();sync();f.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('err').hidden=false}
-b.disabled=false;b.textContent=f.dataset.edit?'Update RSVP':'Send RSVP'});
+f.reset();clear();sync();f.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('err').hidden=false}
+b.disabled=false;b.textContent='Send RSVP'});
 $('again').addEventListener('click',()=>{$('done').hidden=true;f.hidden=false;$('who').focus()});
 
-// Remembers, on this device only, who replied from it.
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const ask=async q=>{if(API==='demo')return demo(q);const a=await fetch(API,{method:'POST',body:JSON.stringify(q)});return a.json()};
-const demo=async q=>q.do==='find'?{found:true,who:q.who,coming:true,total:3,note:true,when:Date.now()-864e5}:{ok:true};
-const show=id=>{['f','c','r','done'].forEach(i=>$(i).hidden=i!==id)};
-function keep(m){store.set('party-me',m);if(live&&id)ask({do:'name',id,who:m.who}).catch(()=>{})}
-function endEdit(){delete f.dataset.edit;$('who').readOnly=$('mail').readOnly=false;$('note').placeholder='';$('send').textContent='Send RSVP';$('stop').hidden=true;$('look').hidden=!API}
-$('look').hidden=!API;let hit;
-$('look').onclick=()=>{const m=store.get('party-me')||{};$('cwho').value=$('who').value||m.who||'';$('cmail').value=$('mail').value||m.mail||'';$('cerr').hidden=true;show('c');$('ch').focus()};
-$('back').onclick=()=>{show('f');$('who').focus()};
-$('c').addEventListener('submit',async e=>{e.preventDefault();const b=$('find'),say=t=>{$('cerr').textContent=t;$('cerr').hidden=false};$('cerr').hidden=true;b.disabled=true;b.textContent='Looking...';
-try{const a=await ask({do:'find',who:$('cwho').value.trim(),mail:$('cmail').value.trim()});
-if(a.found){hit=a;const d=new Date(a.when).toLocaleDateString('en-US',{month:'long',day:'numeric'});$('rt').textContent=a.coming?"You're coming!":"You told us you can't make it";$('rd').textContent=a.coming?`We have ${a.who} down for ${a.total} ${a.total===1?'person':'people'}, including kids. You replied on ${d}.`:`We have a no from ${a.who}. You replied on ${d}.`;show('r');$('r').focus()}
-else if(a.wait)say('That email has been checked a lot. Please try again in ten minutes.');
-else if(a.found===false)say("We can't find a reply with that name and email. Try another email you might have used, or go back and send your RSVP.");
-else throw 0}catch{say("Something went wrong, so we couldn't check. Please try again.")}
-b.disabled=false;b.textContent='Find my RSVP'});
-$('ok').onclick=()=>{location.hash='party';show('f')};
-$('edit').onclick=()=>{f.reset();f.dataset.edit='1';$('who').value=hit.who;$('mail').value=$('cmail').value.trim();$('who').readOnly=$('mail').readOnly=true;$(hit.coming?'yes':'no').checked=true;$('total').value=hit.total||'';$('note').placeholder=hit.note?'Leave this blank to keep the note you sent before.':'';$('send').textContent='Update RSVP';$('look').hidden=true;$('stop').hidden=false;sync();show('f');$(hit.coming?'yes':'no').focus()};
-$('stop').onclick=()=>{f.reset();endEdit();sync()};
+const ask=async q=>{if(API==='demo')return q.mail==='test@example.com'?{found:true,who:'Tim Tam',coming:true,total:3,note:'No dairy, please.'}:{found:false};const a=await fetch(API,{method:'POST',body:JSON.stringify(q)});return a.json()};
+// As soon as a whole email is typed, see whether it already replied.
+let hit='',last='',timer;const clear=()=>{hit=last='';clearTimeout(timer);$('had').textContent=''};
+const check=async()=>{const m=$('mail').value.trim().toLowerCase();if(!API||m===last)return;$('had').textContent='';hit='';last=m;if(!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m))return;
+try{const a=await ask({do:'find',mail:m});if(!a.found||m!==last||f.hidden)return;hit=m;
+const b=document.createElement('b');b.textContent="You've already RSVP'd.";
+const n=a.note?` Note: \u201c${a.note}\u201d${/[.!?]$/.test(a.note)?'':'.'}`:'';
+$('had').replaceChildren(b,` ${a.who}: ${a.coming?`Yes, ${a.total} ${a.total===1?'person':'people'}`:"No, can't make it"}.${n}`,document.createElement('br'),'Need to change something? Fill out the form and send it again.')}catch{last=''}};
+$('mail').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(check,700)});$('mail').addEventListener('change',()=>{clearTimeout(timer);check()});
 // One row per visit. Nothing is recorded from previews, or from a device that opened the site with ?skip.
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const u=new URLSearchParams(location.search);if(u.has('skip'))store.set('party-skip',1);
 const live=API.startsWith('https')&&location.hostname==='www.bethcdev.com'&&!store.get('party-skip');
 let id=store.get('party-id');
+function remember(who){store.set('party-who',who);if(live&&id)ask({do:'name',id,who}).catch(()=>{})}
 if(live){if(!id){id=Math.random().toString(36).slice(2,10).padEnd(8,'0');store.set('party-id',id)}
 let seen;try{seen=sessionStorage.getItem('party-seen');sessionStorage.setItem('party-seen','1')}catch{}
 const a=navigator.userAgent,device=/iPhone/.test(a)?'iPhone':/iPad/.test(a)?'iPad':/Android/.test(a)?'Android':/Mac/.test(a)?'Mac':/Windows/.test(a)?'Windows':'Other';
 let from='';try{from=new URL(document.referrer).hostname}catch{}
-if(!seen)ask({do:'visit',id,who:(store.get('party-me')||{}).who||'',device,link:(u.get('from')||'').replace(/[^\w-]/g,'').slice(0,40),from:from===location.hostname?'':from,page:location.hash.slice(1)||'home'}).catch(()=>{})}
+if(!seen)ask({do:'visit',id,who:store.get('party-who')||'',device,link:(u.get('from')||'').replace(/[^\w-]/g,'').slice(0,40),from:from===location.hostname?'':from,page:location.hash.slice(1)||'home'}).catch(()=>{})}
 if(location.search)history.replaceState(null,'',location.pathname+location.hash);
 }</script>
 </body></html>
