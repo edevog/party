@@ -72,9 +72,9 @@ dl{gap:26px}dl div{grid-template-columns:minmax(0,1fr)}
 <div><dt>RSVP</dt><dd>By April 29, 2027. <a href="#rsvp">Reply here</a></dd></div></dl></section></div>
 <div class="view" id="rsvp"><section class="page"><div><h2>RSVP</h2><figure class="fig"><img src="art/lupine.webp" alt="Vintage watercolor of lupine"><figcaption class="cap">Silvery lupine<br><em>Lupinus argenteus</em><small>Painting by Mary Vaux Walcott, Smithsonian American Art Museum</small></figcaption></figure></div>
 <div><form id="f">
-<label for="who">Your name<input id="who" name="who" autocomplete="name" required></label>
 <label for="mail">Email<input id="mail" name="mail" type="email" autocomplete="email" required aria-describedby="had"></label>
 <p id="had" role="status"></p>
+<label for="who">Your name<input id="who" name="who" autocomplete="name" required></label>
 <fieldset><legend>Can you come?</legend><div class="pick"><label for="yes"><input type="radio" id="yes" name="go" value="Yes, let's celebrate!" required>Yes, let's celebrate!</label><label for="no"><input type="radio" id="no" name="go" value="No, can't make it.">No, can't make it</label></div></fieldset>
 <label class="y" for="total" hidden>Number of people coming, including kids<input id="total" name="total" type="number" inputmode="numeric" min="1" max="20" required disabled></label>
 <label for="note">Anything we should know? (optional)<textarea id="note" name="note" rows="2"></textarea></label>
@@ -102,17 +102,22 @@ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:d});
 const was=hit===$('mail').value.trim().toLowerCase();remember($('who').value.trim());
 $('dt').textContent=yes?'See you there!':"We'll miss you!";$('dd').textContent=yes?"Thanks for replying. We can't wait to celebrate with you.":'Thanks for letting us know.';if(was)$('dd').textContent='Your RSVP is updated. '+$('dd').textContent;
 f.reset();clear();sync();f.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('err').hidden=false}
-b.disabled=false;b.textContent='Send RSVP'});
-$('again').addEventListener('click',()=>{$('done').hidden=true;f.hidden=false;$('who').focus()});
+b.disabled=false;label()});
+$('again').addEventListener('click',()=>{$('done').hidden=true;f.hidden=false;$('mail').focus()});
 
 const ask=async q=>{if(API==='demo')return q.mail==='test@example.com'?{found:true,who:'Tim Tam',coming:true,total:3,note:'No dairy, please.'}:{found:false};const a=await fetch(API,{method:'POST',body:JSON.stringify(q)});return a.json()};
 // As soon as a whole email is typed, see whether it already replied.
-let hit='',last='',timer;const clear=()=>{hit=last='';clearTimeout(timer);$('had').textContent=''};
-const check=async()=>{const m=$('mail').value.trim().toLowerCase();if(!API||m===last)return;$('had').textContent='';hit='';last=m;if(!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m))return;
+let hit='',last='',timer,mine=[];const label=()=>$('send').textContent=hit?'Update RSVP':'Send RSVP';
+// Fills in the earlier reply, but never overwrites an answer already given on this visit (except the name).
+const fill=a=>{mine=[];const put=(e,v)=>{mine.push([e,e.value,v]);e.value=v};put($('who'),a.who);
+if(!$('yes').checked&&!$('no').checked){const e=$(a.coming?'yes':'no');e.checked=true;mine.push([e])}
+if(a.coming&&!$('total').value)put($('total'),a.total||'');if(a.note&&!$('note').value)put($('note'),a.note);sync();label()};
+// If the email changes to someone else's, take the filled-in answers back out.
+const unfill=()=>{mine.forEach(([e,was,v])=>{if(e.type==='radio')e.checked=false;else if(e.value===v)e.value=was});mine=[];hit='';$('had').textContent='';sync();label()};
+const clear=()=>{mine=[];hit=last='';clearTimeout(timer);$('had').textContent='';label()};
+const check=async()=>{const m=$('mail').value.trim().toLowerCase();if(!API||m===last)return;unfill();last=m;if(!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(m))return;
 try{const a=await ask({do:'find',mail:m});if(!a.found||m!==last||f.hidden)return;hit=m;
-const b=document.createElement('b');b.textContent="You've already RSVP'd.";
-const n=a.note?` Note: \u201c${a.note}\u201d${/[.!?]$/.test(a.note)?'':'.'}`:'';
-$('had').replaceChildren(b,` ${a.who}: ${a.coming?`Yes, ${a.total} ${a.total===1?'person':'people'}`:"No, can't make it"}.${n}`,document.createElement('br'),'Need to change something? Fill out the form and send it again.')}catch{last=''}};
+const b=document.createElement('b');b.textContent="You've already RSVP'd.";$('had').replaceChildren(b,' Your answers are filled in below. To change anything, edit them and send it again.');fill(a)}catch{last=''}};
 $('mail').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(check,700)});$('mail').addEventListener('change',()=>{clearTimeout(timer);check()});
 // One row per visit. Nothing is recorded from previews, or from a device that opened the site with ?skip.
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
